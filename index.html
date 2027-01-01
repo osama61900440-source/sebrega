@@ -1533,7 +1533,7 @@ function ownerFacts(L,key){
   on.forEach(function(n){os[lw(n)]=1});wh=wh.filter(function(n){return!os[lw(n)]});wh.forEach(function(n){ws[lw(n)]=1});
   sh=sh.filter(function(n){return!os[lw(n)]&&!ws[lw(n)]});
   var mainE=L.filter(function(e){return!e.online})[0];
-  if(!sh.length&&mainE)sh.push(mainE.name||(e.shopName||e.businessName||e.name||"ሱቅ"));
+  if(!sh.length&&mainE)sh.push(mainE.name||"ሱቅ");
   return{shops:sh,wh:wh,online:on,staff:st,total:sh.length+wh.length+on.length};
 }
 function loadOwnerExtra(L,key,api){
