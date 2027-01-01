@@ -245,7 +245,7 @@ function loadAll(force){
     stores.forEach(function(s){var e=ent(s._id);e.created=e._c=e._c?Math.min(e._c,s._created):s._created;e.name=e.name||s.shopName||s.name||s.businessName||"";e.type=e.type||s.businessType||s.shopType||s.type||s.category||"";e.codes=[s.inviteCode,s.connectionCode,s.storeCode,s.staffCode,s.code].filter(Boolean)});
     pubs.forEach(function(p){var id=p.storeId||p.sid;if(id&&map[id])map[id].name=map[id].name||p.name||p.shopName||""});
     users.forEach(function(u){if(!u.storeId)return;var e=ent(u.storeId);
-      if(u.isOwner===true||u.role==="owner"||!e.phone){e.phone=e.phone&&!(u.isOwner===true||u.role==="owner")?e.phone:(ph9(u._id)?"0"+ph9(u._id):u._id);e.owner=e.owner||u.name||u.fullName||""}
+      if(u.isOwner===true||u.role==="owner"||!e.phone){e.phone=e.phone&&!(u.isOwner===true||u.role==="owner")?e.phone:(ph9(u._id)?"0"+ph9(u._id):u._id);e.owner=u.fullName||u.name||e.owner||""}
       var c=Number(u.createdAt)||u._created;if(c&&(!e.created||c<e.created))e.created=c;
       e.name=e.name||u.shopName||""});
     subs.forEach(function(s){var id=s.storeId||s._id,e=ent(id);e.sub=s;e.name=s.shopName||e.name;if(s.ownerPhone)e.phone=s.ownerPhone;var c=Number(s.createdAt)||s._created;if(c&&(!e.created||c<e.created))e.created=c});
@@ -308,7 +308,7 @@ function stats(){
   var L=S.data.stores.filter(function(e){return e.st.state!=="deleted"}),now=new Date(),m0=new Date(now.getFullYear(),now.getMonth(),1).getTime(),p0=new Date(now.getFullYear(),now.getMonth()-1,1).getTime();
   var rev=S.data.receipts.filter(function(r){return r.status==="approved"}).reduce(function(a,r){return a+(Number(r.priceBirr)||0)},0);
   var c=function(f){return L.filter(f).length};
-  return{rev:rev,total:L.length,
+  return{rev:rev,total:Object.keys(L.reduce(function(a,e){a[ownerKey(e)]=1;return a},{})).length,
     active:c(function(e){var s=e.st.state;return s==="active"||s==="trial"||s==="new"}),
     inactive:c(function(e){return e.st.state==="closed"}),
     due:c(function(e){return e.st.due}),
