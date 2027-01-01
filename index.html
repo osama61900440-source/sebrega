@@ -1509,7 +1509,7 @@ function ownerFacts(L,key){
   L.forEach(function(e){(e.codes||[]).forEach(function(c){if(c)codes.push(String(c))});var sb=e.sub||{};[sb.inviteCode,sb.connectionCode,sb.storeCode].forEach(function(c){if(c)codes.push(String(c))})});
   var sh=[],wh=[],on=[],st=[],seen={s:{},w:{},o:{},t:{}};
   function add(arr,bag,name){var n=String(name||"").trim(),k=n.toLowerCase();if(!k||bag[k])return;bag[k]=1;arr.push(n)}
-  function addStaff(x){if(x.deleted===true||x.status==="deleted"||x.blocked===true)return;var nm=String(x.name||"").trim();if(!nm)return,k=ph9(x.phone)||nm.toLowerCase();if(!k||seen.t[k])return;seen.t[k]=1;st.push({name:nm||"—",role:x.role||"",phone:x.phone||""})}
+  function addStaff(x){if(x.deleted===true||x.status==="deleted"||x.blocked===true)return;var nm=String(x.name||"").trim();if(!nm)return;var k=ph9(x.phone)||nm.toLowerCase();if(!k||seen.t[k])return;seen.t[k]=1;st.push({name:nm||"—",role:x.role||"",phone:x.phone||""})}
   function genericRole(u){var r=u.roleTitle||u.jobTitle||"";if(!r&&u.role&&["staff","admin","employee","user"].indexOf(String(u.role).toLowerCase())<0)r=u.role;return r}
   L.forEach(function(e){var sb=e.sub||{};
     (sb.shopNames||[]).forEach(function(n){add(sh,seen.s,n)});(sb.warehouseNames||[]).forEach(function(n){add(wh,seen.w,n)});(sb.onlineNames||[]).forEach(function(n){add(on,seen.o,n)});
