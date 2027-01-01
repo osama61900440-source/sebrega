@@ -1260,7 +1260,7 @@ function vStores(){
   function list(){
     var q=S.q.trim().toLowerCase(),qd=q.replace(/\D/g,"");
     var L=S.data.stores.filter(function(e){return matchFlt(e,S.flt)&&(!q||(e.name||"").toLowerCase().indexOf(q)>=0||(qd&&ph9(e.phone).indexOf(ph9(qd)||qd)>=0)||(e.owner||"").toLowerCase().indexOf(q)>=0)});
-    var order=[],map={};L.forEach(function(e){var k=ownerKey(e);if(!map[k]){map[k]=[];order.push(k)}map[k].push(e)});
+    L=L.filter(function(e){return !S.data.stores.some(function(o){return o!==e&&o.owner&&e.name&&o.name!==e.name&&(o.shopNames||[]).indexOf(e.name)>=0})});var order=[],map={};L.forEach(function(e){var k=ownerKey(e);if(!map[k]){map[k]=[];order.push(k)}map[k].push(e)});
     order.sort(function(a,b){return Math.max.apply(null,map[b].map(function(e){return e.created||0}))-Math.max.apply(null,map[a].map(function(e){return e.created||0}))});
     $("#sl").innerHTML=order.length?order.map(function(k){
       var G=map[k],all=S.data.stores.filter(function(e){return ownerKey(e)===k}),st={};G.forEach(function(e){st[e.st.state]=(st[e.st.state]||0)+1});
