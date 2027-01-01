@@ -178,7 +178,7 @@ function subState(d,now){
 var STATE_TXT={active:["ንቁ","t-ok"],trial:["የሙከራ ወቅት","t-trial"],grace:["የእፎይታ ጊዜ","t-warn"],closed:["ተዘግቷል","t-bad"],suspended:["ታግዷል","t-bad"],deleted:["ተሰርዟል","t-bad"],"new":["አዲስ","t-mut"]};
 
 /* ============ state ============ */
-var S={tab:"home",me:null,cfg:null,dark:!!ls("sa_dark"),fs:ls("sa_fs")||16,data:null,loading:false,q:"",flt:"all",payFlt:"pending",agcfg:null,paySub:"receipts",annCh:"system",pkgCfg:null};
+var S={tab:"home",me:null,cfg:null,dark:false,fs:ls("sa_fs")||16,data:null,loading:false,q:"",flt:"all",payFlt:"pending",agcfg:null,paySub:"receipts",annCh:"system",pkgCfg:null};
 function applyLook(){document.documentElement.dataset.theme=S.dark?"dark":"light";document.documentElement.style.fontSize=S.fs+"px"}
 
 /* ============ sign in ============ */
